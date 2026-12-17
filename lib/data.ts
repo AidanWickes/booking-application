@@ -26,6 +26,18 @@ export async function getBookings() {
     });
 }
 
+export async function getResources() {
+    return prisma.resource.findMany({
+        orderBy: { name: "asc" },
+        select: {
+            slug: true,
+            name: true,
+            type: true,
+            capacity: true,
+        },
+    });
+}
+
 export async function getResource(slug: string) {
     return prisma.resource.findUnique({
         where: { slug },
