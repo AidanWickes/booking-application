@@ -1,6 +1,7 @@
 import Link from 'next/link'
-import type { Resource } from '@/lib/resources'
+import type { getResources } from '@/lib/data'
 
+type Resource = Awaited<ReturnType<typeof getResources>>[number]
 type Props = { resource: Resource; popular?: boolean }
 
 export default function ResourceCard({ resource, popular }: Props) {
@@ -15,7 +16,7 @@ export default function ResourceCard({ resource, popular }: Props) {
         <p className="text-sm font-bold uppercase tracking-wider">{resource.type}</p>
         <p className="font-semibold tabular-nums">{resource.capacity} seats</p>
         <Link
-          href={`/resources/${resource.id}`}
+          href={`/resources/${resource.slug}`}
           className="ml-auto rounded-sm font-bold underline decoration-2 underline-offset-4 transition-[text-underline-offset] duration-150 ease-out hover:underline-offset-2"
         >
           View
